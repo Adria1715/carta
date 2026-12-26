@@ -6,931 +6,397 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8bbd0">
 <title>Un pequeño detalle para ti ♡</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  color: #934663;
-  background: linear-gradient(135deg,#fce4ec,#f8bbd0,#fce4ec);
-  overflow-x: hidden;
-}
-
-.screen {
-  display: none;
-  min-height: 100vh;
-  width: 100%;
-  padding: 25px 16px;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.screen.active {
-  display: flex;
-  animation: fadeIn .7s ease;
-}
-
-@keyframes fadeIn {
-  from {opacity:0; transform:translateY(8px)}
-  to {opacity:1; transform:translateY(0)}
-}
-
-.star {
-  position: fixed;
-  color: white;
-  pointer-events: none;
-  z-index: 0;
-  animation: twinkle 3s infinite alternate;
-}
-
-@keyframes twinkle {
-  from {opacity:.2; transform:scale(.8)}
-  to {opacity:1; transform:scale(1.2)}
-}
-
-.intro, .content-card {
-  width: 100%;
-  max-width: 440px;
-  text-align: center;
-  position: relative;
-  z-index: 2;
-}
-
-.content-card {
-  background: rgba(255,255,255,.68);
-  padding: 28px 22px;
-  border-radius: 25px;
-  box-shadow: 0 10px 35px rgba(160,70,110,.12);
-}
-
-h1 {
-  color: #b34e78;
-  font-size: 28px;
-  margin-bottom: 14px;
-}
-
-h2 {
-  color: #b34e78;
-}
-
-p {
-  line-height: 1.75;
-}
-
-.main-button {
-  background: #c96c91;
-  border: none;
-  color: white;
-  padding: 13px 27px;
-  border-radius: 30px;
-  font-family: Georgia,serif;
-  font-size: 15px;
-  cursor: pointer;
-  transition: .25s;
-  margin-top: 15px;
-}
-
-.main-button:hover {
-  background: #ae5279;
-  transform: translateY(-2px);
-}
-
-.main-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:Georgia,serif;color:#934663;background:linear-gradient(135deg,#fce4ec,#f8bbd0,#fce4ec);overflow-x:hidden}
+.screen{display:none;min-height:100vh;width:100%;padding:25px 16px;justify-content:center;align-items:center;position:relative}
+.screen.active{display:flex;animation:fadeIn .7s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.star{position:fixed;color:white;pointer-events:none;z-index:0;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+.intro,.content-card{width:100%;max-width:440px;text-align:center;position:relative;z-index:2}
+.content-card{background:rgba(255,255,255,.68);padding:28px 22px;border-radius:25px;box-shadow:0 10px 35px rgba(160,70,110,.12)}
+h1{color:#b34e78;font-size:28px;margin-bottom:14px}
+h2{color:#b34e78}
+p{line-height:1.75}
+.main-button{background:#c96c91;border:none;color:white;padding:13px 27px;border-radius:30px;font-family:Georgia,serif;font-size:15px;cursor:pointer;transition:.25s;margin-top:15px}
+.main-button:hover{background:#ae5279;transform:translateY(-2px)}
+.main-button:disabled{opacity:.4;cursor:not-allowed}
 
 /* SOBRE */
-
-.envelope-container {
-  height: 220px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 20px 0;
-}
-
-.envelope {
-  position: relative;
-  width: 280px;
-  height: 170px;
-  background: #e99bb8;
-  border-radius: 8px;
-  box-shadow: 0 12px 25px rgba(145,65,100,.2);
-}
-
-.envelope::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  border-left: 140px solid #f2b5cb;
-  border-right: 140px solid #f2b5cb;
-  border-top: 90px solid transparent;
-  z-index: 3;
-}
-
-.envelope::after {
-  content: "♡";
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  transform: translate(-50%,-50%);
-  font-size: 32px;
-  color: white;
-  z-index: 4;
-}
-
-.flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-left: 140px solid transparent;
-  border-right: 140px solid transparent;
-  border-top: 100px solid #d982a5;
-  transform-origin: top;
-  transition: transform .8s ease;
-  z-index: 5;
-}
-
-.letter {
-  position: absolute;
-  left: 15px;
-  bottom: 10px;
-  width: 250px;
-  height: 135px;
-  padding: 18px 12px;
-  background: #fff9fb;
-  border-radius: 6px;
-  text-align: center;
-  transition: transform 1s ease;
-  z-index: 2;
-  opacity: 0;
-  font-size: 13px;
-}
-
-.letter h2 {
-  margin-bottom: 8px;
-  font-size: 19px;
-}
-
-.envelope.open .flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.envelope.open .letter {
-  opacity: 1;
-  transform: translateY(-115px);
-}
-
-.welcome-message {
-  display: none;
-  margin-top: 20px;
-  animation: fadeIn .8s ease;
-}
-
-.welcome-message p {
-  background: rgba(255,255,255,.6);
-  border-radius: 15px;
-  padding: 18px;
-  font-size: 14px;
-}
+.envelope-container{height:220px;display:flex;justify-content:center;align-items:center;margin:20px 0}
+.envelope{position:relative;width:280px;height:170px;background:#e99bb8;border-radius:8px;box-shadow:0 12px 25px rgba(145,65,100,.2)}
+.envelope::before{content:"";position:absolute;bottom:0;left:0;border-left:140px solid #f2b5cb;border-right:140px solid #f2b5cb;border-top:90px solid transparent;z-index:3}
+.envelope::after{content:"♡";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:32px;color:white;z-index:4}
+.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:140px solid transparent;border-right:140px solid transparent;border-top:100px solid #d982a5;transform-origin:top;transition:transform .8s ease;z-index:5}
+.letter{position:absolute;left:15px;bottom:10px;width:250px;height:135px;padding:18px 12px;background:#fff9fb;border-radius:6px;text-align:center;transition:transform 1s ease;z-index:2;opacity:0;font-size:13px}
+.letter h2{margin-bottom:8px;font-size:19px}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{opacity:1;transform:translateY(-115px)}
+.welcome-message{display:none;margin-top:20px;animation:fadeIn .8s ease}
+.welcome-message p{background:rgba(255,255,255,.6);border-radius:15px;padding:18px;font-size:14px}
 
 /* ROMPECABEZAS */
-
-#puzzle {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 5px;
-  width: min(100%,330px);
-  aspect-ratio: 1;
-  margin: 20px auto;
-  padding: 7px;
-  background: #fff0f5;
-  border: 2px solid #e9a5bf;
-  border-radius: 14px;
-}
-
-.puzzle-piece {
-  width: 100%;
-  aspect-ratio: 1;
-  border: 1px solid white;
-  border-radius: 7px;
-  cursor: pointer;
-  background-image: url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700");
-  background-size: 300% 300%;
-  transition: .2s;
-}
-
-.puzzle-piece.selected {
-  outline: 3px solid #b34e78;
-  transform: scale(.94);
-}
-
-.puzzle-piece.correct {
-  border-color: #c96c91;
-}
+#puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(100%,330px);aspect-ratio:1;margin:20px auto;padding:7px;background:#fff0f5;border:2px solid #e9a5bf;border-radius:14px}
+.puzzle-piece{width:100%;aspect-ratio:1;border:1px solid white;border-radius:7px;cursor:pointer;background-image:url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700");background-size:300% 300%;transition:.2s}
+.puzzle-piece.selected{outline:3px solid #b34e78;transform:scale(.94)}
+.puzzle-piece.correct{border-color:#c96c91}
 
 /* DECISIONES */
-
-.progress {
-  width: 100%;
-  height: 7px;
-  background: #f4d2df;
-  border-radius: 10px;
-  margin: 22px 0;
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0;
-  background: #c96c91;
-  transition: .3s;
-}
-
-.options {
-  display: grid;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.decision-option {
-  border: 1.5px solid #e6a7bf;
-  background: #fff8fb;
-  color: #99516e;
-  padding: 15px;
-  border-radius: 15px;
-  font-family: Georgia,serif;
-  font-size: 15px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.decision-option:hover {
-  background: #fce4ec;
-  transform: translateY(-2px);
-}
-
-.decision-option.selected {
-  background: #eebbd0;
-  border-color: #b34e78;
-}
+.progress{width:100%;height:7px;background:#f4d2df;border-radius:10px;margin:22px 0;overflow:hidden}
+.progress-bar{height:100%;width:0;background:#c96c91;transition:.3s}
+.options{display:grid;gap:12px;margin-top:20px}
+.decision-option{border:1.5px solid #e6a7bf;background:#fff8fb;color:#99516e;padding:15px;border-radius:15px;font-family:Georgia,serif;font-size:15px;cursor:pointer;transition:.2s}
+.decision-option:hover{background:#fce4ec;transform:translateY(-2px)}
+.decision-option.selected{background:#eebbd0;border-color:#b34e78}
 
 /* DIBUJO */
-
-#drawingCanvas {
-  display: block;
-  width: 100%;
-  max-width: 340px;
-  height: 300px;
-  margin: 20px auto;
-  background: #fffafb;
-  border: 2px solid #e9a5bf;
-  border-radius: 15px;
-  touch-action: none;
-  cursor: crosshair;
-}
-
-.drawing-tools {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 12px 0;
-}
-
-.color-choice {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 0 0 1px #d99bb3;
-  cursor: pointer;
-}
-
-.color-choice.selected {
-  box-shadow: 0 0 0 3px #a64f73;
-}
-
-.tool-button {
-  padding: 9px 14px;
-  border: 1px solid #e6a7bf;
-  border-radius: 20px;
-  background: #fff8fb;
-  color: #99516e;
-  font-family: Georgia,serif;
-  cursor: pointer;
-}
+#drawingCanvas{display:block;width:100%;max-width:340px;height:300px;margin:20px auto;background:#fffafb;border:2px solid #e9a5bf;border-radius:15px;touch-action:none;cursor:crosshair}
+.drawing-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:12px 0}
+.color-choice{width:30px;height:30px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #d99bb3;cursor:pointer}
+.color-choice.selected{box-shadow:0 0 0 3px #a64f73}
+.tool-button{padding:9px 14px;border:1px solid #e6a7bf;border-radius:20px;background:#fff8fb;color:#99516e;font-family:Georgia,serif;cursor:pointer}
 
 /* CARTAS */
-
-.final-paper {
-  background: #fff9fb;
-  border: 1px solid #f0c4d5;
-  border-radius: 18px;
-  padding: 25px 19px;
-  margin-top: 20px;
-  text-align: left;
-  line-height: 1.9;
-  white-space: pre-line;
-  font-size: 15px;
-}
-
-.final-heart {
-  font-size: 36px;
-  margin-bottom: 10px;
-  color: #c96c91;
-}
-
-.card-page {
-  animation: fadeIn .7s ease;
-}
-
-@media(max-width:360px) {
-  h1 {font-size:24px}
-  .content-card {padding:23px 16px}
-  .envelope {transform:scale(.88)}
-}
+.final-paper{background:#fff9fb;border:1px solid #f0c4d5;border-radius:18px;padding:25px 19px;margin-top:20px;text-align:left;line-height:1.9;white-space:pre-line;font-size:15px}
+.final-heart{font-size:36px;margin-bottom:10px;color:#c96c91}
+.card-page{animation:fadeIn .7s ease}
+@media(max-width:360px){h1{font-size:24px}.content-card{padding:23px 16px}.envelope{transform:scale(.88)}}
 </style>
 </head>
-
 <body>
-
 <div id="stars"></div>
 
-<!-- SECCIÓN 1: SOBRE -->
-
 <section class="screen active" id="section1">
-  <div class="intro">
+<div class="intro">
+<h1>Algo especial para ti ♡</h1>
+<p>Hay pequeños detalles que merecen su propio espacio. Este es uno de ellos.</p>
+<div class="envelope-container">
+<div class="envelope" id="envelope">
+<div class="letter"><h2>Hola, tú ♡</h2><p>Hice algo pequeño pensando en ti...</p></div>
+<div class="flap"></div>
+</div>
+</div>
+<button class="main-button" id="openEnvelope">Tengo algo para ti ♡</button>
+<div class="welcome-message" id="welcomeMessage">
+<p>Hola. ♡
 
-    <h1>Algo especial para ti ♡</h1>
-    <p>
-      Hay pequeños detalles que merecen su propio espacio.
-      Este es uno de ellos.
-    </p>
+Hice esto pensando en ti. Quería regalarte algo diferente, un pequeño espacio donde pudiera compartir contigo algunas cositas que quizás no siempre digo.
 
-    <div class="envelope-container">
-      <div class="envelope" id="envelope">
-        <div class="letter">
-          <h2>Hola, tú ♡</h2>
-          <p>Hice algo pequeño pensando en ti...</p>
-        </div>
-        <div class="flap"></div>
-      </div>
-    </div>
+No tienes que descubrirlo todo de una vez. Solamente disfruta el pequeño recorrido.
 
-    <button class="main-button" id="openEnvelope">
-      Tengo algo para ti ♡
-    </button>
-
-    <div class="welcome-message" id="welcomeMessage">
-      <p>
-        Hola. ♡
-
-        Hice esto pensando en ti. Quería regalarte algo
-        diferente, un pequeño espacio donde pudiera compartir
-        contigo algunas cositas que quizás no siempre digo.
-
-        No tienes que descubrirlo todo de una vez.
-        Solamente disfruta el pequeño recorrido.
-
-        Espero que te guste.
-      </p>
-
-      <button class="main-button" onclick="goToSection(2)">
-        Comenzar el recorrido ♡
-      </button>
-    </div>
-
-  </div>
+Espero que te guste.</p>
+<button class="main-button" onclick="goToSection(2)">Comenzar el recorrido ♡</button>
+</div>
+</div>
 </section>
-
-<!-- SECCIÓN 2: ROMPECABEZAS -->
 
 <section class="screen" id="section2">
-  <div class="content-card">
-
-    <h1>Un pequeño juego ♡</h1>
-
-    <p>
-      Antes de continuar, hay algo que debes descubrir.
-      Ordena las piezas y encuentra la imagen escondida.
-    </p>
-
-    <div id="puzzle"></div>
-
-    <p id="puzzleMessage">
-      Selecciona dos piezas para intercambiarlas.
-    </p>
-
-    <button class="main-button" id="puzzleContinue" disabled
-      onclick="goToSection(3)">
-      Continuar ♡
-    </button>
-
-  </div>
+<div class="content-card">
+<h1>Un pequeño juego ♡</h1>
+<p>Antes de continuar, hay algo que debes descubrir. Ordena las piezas y encuentra la imagen escondida.</p>
+<div id="puzzle"></div>
+<p id="puzzleMessage">Selecciona dos piezas para intercambiarlas.</p>
+<button class="main-button" id="puzzleContinue" disabled onclick="goToSection(3)">Continuar ♡</button>
+</div>
 </section>
-
-<!-- SECCIÓN 3: DECISIONES -->
 
 <section class="screen" id="section3">
-  <div class="content-card">
-
-    <h1>Ahora quiero preguntarte algo ♡</h1>
-
-    <p id="questionText"></p>
-
-    <div class="progress">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-
-    <div class="options" id="options"></div>
-
-    <p id="decisionFeedback" style="margin-top:15px;font-size:13px"></p>
-
-  </div>
+<div class="content-card">
+<h1>Ahora quiero preguntarte algo ♡</h1>
+<p id="questionText"></p>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="options" id="options"></div>
+<p id="decisionFeedback" style="margin-top:15px;font-size:13px"></p>
+</div>
 </section>
-
-<!-- SECCIÓN 4: DIBUJO -->
 
 <section class="screen" id="section4">
-  <div class="content-card">
-
-    <h1>Un espacio para ti ♡</h1>
-
-    <p>
-      A veces las palabras no son suficientes.
-      Así que aquí tienes un pequeño lienzo.
-      Puedes dibujar lo que quieras.
-    </p>
-
-    <canvas id="drawingCanvas" width="680" height="600"></canvas>
-
-    <div class="drawing-tools">
-      <button class="color-choice selected"
-        style="background:#c96c91"
-        data-color="#c96c91"></button>
-
-      <button class="color-choice"
-        style="background:#8c6bb1"
-        data-color="#8c6bb1"></button>
-
-      <button class="color-choice"
-        style="background:#e5a45c"
-        data-color="#e5a45c"></button>
-
-      <button class="color-choice"
-        style="background:#79a995"
-        data-color="#79a995"></button>
-
-      <button class="color-choice"
-        style="background:#444"
-        data-color="#444444"></button>
-    </div>
-
-    <div class="drawing-tools">
-      <button class="tool-button" id="eraser">Borrador</button>
-      <button class="tool-button" id="clearCanvas">Limpiar</button>
-    </div>
-
-    <button class="main-button" onclick="showFinalCards()">
-      Ya terminé ♡
-    </button>
-
-  </div>
+<div class="content-card">
+<h1>Un espacio para ti ♡</h1>
+<p>A veces las palabras no son suficientes. Así que aquí tienes un pequeño lienzo. Puedes dibujar lo que quieras.</p>
+<canvas id="drawingCanvas" width="680" height="600"></canvas>
+<div class="drawing-tools">
+<button class="color-choice selected" style="background:#c96c91" data-color="#c96c91"></button>
+<button class="color-choice" style="background:#8c6bb1" data-color="#8c6bb1"></button>
+<button class="color-choice" style="background:#e5a45c" data-color="#e5a45c"></button>
+<button class="color-choice" style="background:#79a995" data-color="#79a995"></button>
+<button class="color-choice" style="background:#444" data-color="#444444"></button>
+</div>
+<div class="drawing-tools">
+<button class="tool-button" id="eraser">Borrador</button>
+<button class="tool-button" id="clearCanvas">Limpiar</button>
+</div>
+<button class="main-button" onclick="showFinalCards()">Ya terminé ♡</button>
+</div>
 </section>
 
-<!-- SECCIÓN 5: CARTAS -->
-
 <section class="screen" id="section5">
-  <div class="content-card">
-
-    <div class="final-heart">♡</div>
-
-    <h1>Unas palabras para ti</h1>
-
-    <p id="cardIntroduction">
-      Llegaste hasta aquí y quiero compartir algo contigo.
-    </p>
-
-    <div id="letterContainer"></div>
-
-    <button class="main-button" id="nextCard">
-      Leer otra cartita ♡
-    </button>
-
-    <button class="main-button" onclick="restartExperience()">
-      Volver a comenzar
-    </button>
-
-  </div>
+<div class="content-card">
+<div class="final-heart">♡</div>
+<h1>Unas palabras para ti</h1>
+<p id="cardIntroduction">Llegaste hasta aquí y quiero compartir algo contigo.</p>
+<div id="letterContainer"></div>
+<button class="main-button" id="nextCard">Leer otra cartita ♡</button>
+<button class="main-button" onclick="restartExperience()">Volver a comenzar</button>
+</div>
 </section>
 
 <script>
-
 /* ESTRELLAS */
-
-const starsContainer = document.getElementById("stars");
-
+const starsContainer=document.getElementById("stars");
 for(let i=0;i<35;i++){
-  const star = document.createElement("span");
-  star.className = "star";
-  star.textContent = "✦";
-  star.style.left = Math.random()*100+"%";
-  star.style.top = Math.random()*100+"%";
-  star.style.fontSize = (8+Math.random()*12)+"px";
-  star.style.animationDelay = Math.random()*3+"s";
-  starsContainer.appendChild(star);
+const star=document.createElement("span");
+star.className="star";
+star.textContent="✦";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+star.style.fontSize=(8+Math.random()*12)+"px";
+star.style.animationDelay=Math.random()*3+"s";
+starsContainer.appendChild(star);
 }
 
 /* NAVEGACIÓN */
-
 function goToSection(number){
-  document.querySelectorAll(".screen").forEach(screen=>{
-    screen.classList.remove("active");
-  });
-
-  document.getElementById("section"+number).classList.add("active");
-
-  window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
+document.getElementById("section"+number).classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* SOBRE */
-
-const envelope = document.getElementById("envelope");
-const openEnvelope = document.getElementById("openEnvelope");
-const welcomeMessage = document.getElementById("welcomeMessage");
-
+const envelope=document.getElementById("envelope");
+const openEnvelope=document.getElementById("openEnvelope");
+const welcomeMessage=document.getElementById("welcomeMessage");
 openEnvelope.addEventListener("click",()=>{
-  envelope.classList.add("open");
-  openEnvelope.style.display="none";
-
-  setTimeout(()=>{
-    welcomeMessage.style.display="block";
-  },850);
+envelope.classList.add("open");
+openEnvelope.style.display="none";
+setTimeout(()=>{welcomeMessage.style.display="block"},850);
 });
 
 /* ROMPECABEZAS */
-
-const puzzle = document.getElementById("puzzle");
-const puzzleContinue = document.getElementById("puzzleContinue");
-
-let puzzleOrder = [];
-let selectedPiece = null;
-let puzzleSolved = false;
+const puzzle=document.getElementById("puzzle");
+const puzzleContinue=document.getElementById("puzzleContinue");
+let puzzleOrder=[];
+let selectedPiece=null;
+let puzzleSolved=false;
 
 function shufflePuzzle(){
-  puzzleOrder = [0,1,2,3,4,5,6,7,8];
-
-  // Mezclar las piezas.
-  for(let i=puzzleOrder.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [puzzleOrder[i],puzzleOrder[j]]=
-    [puzzleOrder[j],puzzleOrder[i]];
-  }
-
-  // Evitar que empiece resuelto.
-  if(puzzleOrder.every((value,index)=>value===index)){
-    [puzzleOrder[0],puzzleOrder[1]]=
-    [puzzleOrder[1],puzzleOrder[0]];
-  }
-
-  selectedPiece=null;
-  puzzleSolved=false;
-  puzzleContinue.disabled=true;
-  renderPuzzle();
+puzzleOrder=[0,1,2,3,4,5,6,7,8];
+for(let i=puzzleOrder.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[puzzleOrder[i],puzzleOrder[j]]=[puzzleOrder[j],puzzleOrder[i]];
+}
+if(puzzleOrder.every((value,index)=>value===index)){
+[puzzleOrder[0],puzzleOrder[1]]=[puzzleOrder[1],puzzleOrder[0]];
+}
+selectedPiece=null;
+puzzleSolved=false;
+puzzleContinue.disabled=true;
+document.getElementById("puzzleMessage").textContent="Selecciona dos piezas para intercambiarlas.";
+renderPuzzle();
 }
 
 function renderPuzzle(){
-  puzzle.innerHTML="";
-
-  puzzleOrder.forEach((piece,index)=>{
-    const button=document.createElement("button");
-    button.className="puzzle-piece";
-
-    const row=Math.floor(piece/3);
-    const col=piece%3;
-
-    button.style.backgroundPosition=
-      `${col*50}% ${row*50}%`;
-
-    if(selectedPiece===index){
-      button.classList.add("selected");
-    }
-
-    if(piece===index){
-      button.classList.add("correct");
-    }
-
-    button.addEventListener("click",()=>selectPiece(index));
-    puzzle.appendChild(button);
-  });
+puzzle.innerHTML="";
+puzzleOrder.forEach((piece,index)=>{
+const button=document.createElement("button");
+button.className="puzzle-piece";
+const row=Math.floor(piece/3);
+const col=piece%3;
+button.style.backgroundPosition=`${col*50}% ${row*50}%`;
+if(selectedPiece===index)button.classList.add("selected");
+if(piece===index)button.classList.add("correct");
+button.addEventListener("click",()=>selectPiece(index));
+puzzle.appendChild(button);
+});
 }
 
 function selectPiece(index){
-  if(puzzleSolved)return;
-
-  if(selectedPiece===null){
-    selectedPiece=index;
-  }else if(selectedPiece===index){
-    selectedPiece=null;
-  }else{
-    [puzzleOrder[selectedPiece],puzzleOrder[index]]=
-    [puzzleOrder[index],puzzleOrder[selectedPiece]];
-
-    selectedPiece=null;
-  }
-
-  renderPuzzle();
-  checkPuzzle();
+if(puzzleSolved)return;
+if(selectedPiece===null){
+selectedPiece=index;
+}else if(selectedPiece===index){
+selectedPiece=null;
+}else{
+[puzzleOrder[selectedPiece],puzzleOrder[index]]=[puzzleOrder[index],puzzleOrder[selectedPiece]];
+selectedPiece=null;
+}
+renderPuzzle();
+checkPuzzle();
 }
 
 function checkPuzzle(){
-  if(puzzleOrder.every((piece,index)=>piece===index)){
-    puzzleSolved=true;
-    document.getElementById("puzzleMessage").textContent=
-      "¡Lo lograste! ♡ Ahora podemos continuar.";
-    puzzleContinue.disabled=false;
-  }
+if(puzzleOrder.every((piece,index)=>piece===index)){
+puzzleSolved=true;
+document.getElementById("puzzleMessage").textContent="¡Lo lograste! ♡ Ahora podemos continuar.";
+puzzleContinue.disabled=false;
 }
-
+}
 shufflePuzzle();
 
 /* DECISIONES */
-
 const questions=[
-  {
-    question:"Si pudiéramos pasar una tarde juntos, ¿qué elegirías?",
-    options:[
-      "Una caminata sin prisa, hablando de todo.",
-      "Una tarde de películas, comida y risas.",
-      "Una pequeña aventura improvisada."
-    ]
-  },
-  {
-    question:"¿Qué pequeño detalle te parece más bonito?",
-    options:[
-      "Una carta escrita con mucho cariño.",
-      "Una sorpresa inesperada.",
-      "Que alguien recuerde las pequeñas cosas que cuento."
-    ]
-  },
-  {
-    question:"Si este momento tuviera una canción, ¿cómo sería?",
-    options:[
-      "Dulce y tranquila, como una tarde de verano.",
-      "Romántica, de esas que hacen sonreír.",
-      "Una canción que se quede en la memoria."
-    ]
-  }
+{question:"Si pudiéramos pasar una tarde juntos, ¿qué elegirías?",options:["Una caminata sin prisa, hablando de todo.","Una tarde de películas, comida y risas.","Una pequeña aventura improvisada."]},
+{question:"¿Qué pequeño detalle te parece más bonito?",options:["Una carta escrita con mucho cariño.","Una sorpresa inesperada.","Que alguien recuerde las pequeñas cosas que cuento."]},
+{question:"Si este momento tuviera una canción, ¿cómo sería?",options:["Dulce y tranquila, como una tarde de verano.","Romántica, de esas que hacen sonreír.","Una canción que se quede en la memoria."]}
 ];
-
 let currentQuestion=0;
 let answers=[];
-
 const questionText=document.getElementById("questionText");
 const optionsContainer=document.getElementById("options");
 const progressBar=document.getElementById("progressBar");
 const decisionFeedback=document.getElementById("decisionFeedback");
 
 function renderQuestion(){
-  const question=questions[currentQuestion];
-
-  questionText.textContent=question.question;
-  optionsContainer.innerHTML="";
-
-  progressBar.style.width=
-    ((currentQuestion)/questions.length*100)+"%";
-
-  decisionFeedback.textContent=
-    "Elige la respuesta que más te guste ♡";
-
-  question.options.forEach((option,index)=>{
-    const button=document.createElement("button");
-    button.className="decision-option";
-    button.textContent=option;
-
-    button.addEventListener("click",()=>{
-      answers[currentQuestion]=index;
-
-      optionsContainer.querySelectorAll("button").forEach(btn=>{
-        btn.classList.remove("selected");
-      });
-
-      button.classList.add("selected");
-
-      decisionFeedback.textContent="Una elección muy bonita ♡";
-
-      setTimeout(()=>{
-        currentQuestion++;
-
-        if(currentQuestion<questions.length){
-          renderQuestion();
-        }else{
-          progressBar.style.width="100%";
-          goToSection(4);
-        }
-      },650);
-    });
-
-    optionsContainer.appendChild(button);
-  });
+const question=questions[currentQuestion];
+questionText.textContent=question.question;
+optionsContainer.innerHTML="";
+progressBar.style.width=((currentQuestion)/questions.length*100)+"%";
+decisionFeedback.textContent="Elige la respuesta que más te guste ♡";
+question.options.forEach((option,index)=>{
+const button=document.createElement("button");
+button.className="decision-option";
+button.textContent=option;
+button.addEventListener("click",()=>{
+answers[currentQuestion]=index;
+optionsContainer.querySelectorAll("button").forEach(btn=>btn.classList.remove("selected"));
+button.classList.add("selected");
+decisionFeedback.textContent="Una elección muy bonita ♡";
+setTimeout(()=>{
+currentQuestion++;
+if(currentQuestion<questions.length){renderQuestion();}
+else{progressBar.style.width="100%";goToSection(4);}
+},650);
+});
+optionsContainer.appendChild(button);
+});
 }
-
 renderQuestion();
 
 /* DIBUJO */
-
 const canvas=document.getElementById("drawingCanvas");
 const ctx=canvas.getContext("2d");
-
 let drawing=false;
 let currentColor="#c96c91";
 let lastPoint=null;
-
 ctx.lineWidth=5;
 ctx.lineCap="round";
 ctx.lineJoin="round";
 
 function getCanvasPoint(event){
-  const rect=canvas.getBoundingClientRect();
-
-  return {
-    x:(event.clientX-rect.left)*(canvas.width/rect.width),
-    y:(event.clientY-rect.top)*(canvas.height/rect.height)
-  };
+const rect=canvas.getBoundingClientRect();
+return{x:(event.clientX-rect.left)*(canvas.width/rect.width),y:(event.clientY-rect.top)*(canvas.height/rect.height)};
 }
-
 canvas.addEventListener("pointerdown",event=>{
-  drawing=true;
-  lastPoint=getCanvasPoint(event);
-  canvas.setPointerCapture(event.pointerId);
+drawing=true;
+lastPoint=getCanvasPoint(event);
+canvas.setPointerCapture(event.pointerId);
 });
-
 canvas.addEventListener("pointermove",event=>{
-  if(!drawing)return;
-
-  const point=getCanvasPoint(event);
-
-  ctx.beginPath();
-  ctx.moveTo(lastPoint.x,lastPoint.y);
-  ctx.lineTo(point.x,point.y);
-  ctx.stroke();
-
-  lastPoint=point;
+if(!drawing)return;
+const point=getCanvasPoint(event);
+ctx.beginPath();
+ctx.moveTo(lastPoint.x,lastPoint.y);
+ctx.lineTo(point.x,point.y);
+ctx.stroke();
+lastPoint=point;
 });
-
-function stopDrawing(){
-  drawing=false;
-  lastPoint=null;
-}
-
+function stopDrawing(){drawing=false;lastPoint=null}
 canvas.addEventListener("pointerup",stopDrawing);
 canvas.addEventListener("pointercancel",stopDrawing);
 
 document.querySelectorAll(".color-choice").forEach(button=>{
-  button.addEventListener("click",()=>{
-    currentColor=button.dataset.color;
-    ctx.globalCompositeOperation="source-over";
-    ctx.strokeStyle=currentColor;
-
-    document.querySelectorAll(".color-choice").forEach(btn=>{
-      btn.classList.remove("selected");
-    });
-
-    button.classList.add("selected");
-  });
+button.addEventListener("click",()=>{
+currentColor=button.dataset.color;
+ctx.globalCompositeOperation="source-over";
+ctx.strokeStyle=currentColor;
+document.querySelectorAll(".color-choice").forEach(btn=>btn.classList.remove("selected"));
+button.classList.add("selected");
 });
-
+});
 document.getElementById("eraser").addEventListener("click",()=>{
-  ctx.globalCompositeOperation="destination-out";
-  ctx.strokeStyle="rgba(0,0,0,1)";
+ctx.globalCompositeOperation="destination-out";
+ctx.strokeStyle="rgba(0,0,0,1)";
 });
-
 document.getElementById("clearCanvas").addEventListener("click",()=>{
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.globalCompositeOperation="source-over";
-  ctx.strokeStyle=currentColor;
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.globalCompositeOperation="source-over";
+ctx.strokeStyle=currentColor;
 });
 
 /* CARTAS PERSONALIZADAS */
-
 let cardPages=[];
 let currentCard=0;
 
 function showFinalCards(){
+const first=answers[0],second=answers[1],third=answers[2];
+let firstLetter="",secondLetter="",thirdLetter="";
 
-  const first=answers[0];
-  const second=answers[1];
-  const third=answers[2];
-
-  let firstLetter="";
-  let secondLetter="";
-  let thirdLetter="";
-
-  // Primera carta: depende del plan elegido.
-
-  if(first===0){
-    firstLetter=
-`Me gusta imaginar una tarde en la que no tengamos que mirar el reloj.
+if(first===0){
+firstLetter=`Me gusta imaginar una tarde en la que no tengamos que mirar el reloj.
 
 Caminar, conversar de cualquier cosa y descubrir que incluso los momentos más sencillos pueden convertirse en recuerdos especiales.
 
 A veces no hace falta hacer demasiado. Basta con compartir el tiempo con alguien con quien se siente bonito estar.`;
-  }else if(first===1){
-    firstLetter=
-`Hay algo especialmente bonito en compartir una tarde tranquila.
+}else if(first===1){
+firstLetter=`Hay algo especialmente bonito en compartir una tarde tranquila.
 
 Elegir una película, preparar algo rico, reírnos de cualquier tontería y disfrutar de esa comodidad que aparece cuando no hace falta fingir nada.
 
 Me gustan los momentos que se sienten como un pequeño refugio.`;
-  }else{
-    firstLetter=
-`Me encanta la idea de improvisar.
+}else{
+firstLetter=`Me encanta la idea de improvisar.
 
 Salir sin tener un plan demasiado definido, descubrir algún lugar nuevo y dejar que el día nos sorprenda.
 
 Quizá los mejores recuerdos sean precisamente esos que no planeamos, pero que terminan significando muchísimo.`;
-  }
+}
 
-  // Segunda carta: depende del detalle preferido.
-
-  if(second===0){
-    secondLetter=
-`Por eso quise preparar estas pequeñas palabras.
+if(second===0){
+secondLetter=`Por eso quise preparar estas pequeñas palabras.
 
 Una carta puede parecer algo sencillo, pero tiene algo especial: permite detenerse un momento, pensar en alguien y convertir sentimientos en palabras.
 
 Ojalá estas líneas consigan sacarte una sonrisa.`;
-  }else if(second===1){
-    secondLetter=
-`Las sorpresas tienen una magia particular.
+}else if(second===1){
+secondLetter=`Las sorpresas tienen una magia particular.
 
 No necesitan ser enormes ni costosas. A veces basta con un detalle inesperado, algo preparado con cariño o un gesto que llegue justo cuando menos lo esperas.
 
 Esta experiencia es una pequeña sorpresa hecha con esa intención.`;
-  }else{
-    secondLetter=
-`Creo que prestar atención es una de las maneras más bonitas de demostrar cariño.
+}else{
+secondLetter=`Creo que prestar atención es una de las maneras más bonitas de demostrar cariño.
 
 Recordar una historia, una preferencia, una pequeña anécdota o algo que alguien mencionó sin darle demasiada importancia.
 
 Porque conocer a alguien también consiste en aprender a escuchar sus pequeños detalles.`;
-  }
+}
 
-  // Tercera carta: depende de la canción elegida.
-
-  if(third===0){
-    thirdLetter=
-`Me gustaría que este recuerdo tuviera una melodía tranquila.
+if(third===0){
+thirdLetter=`Me gustaría que este recuerdo tuviera una melodía tranquila.
 
 De esas que acompañan una tarde bonita y que, al volver a escucharlas, hacen recordar una sonrisa, una conversación o un momento que parecía sencillo.
 
 Hay recuerdos que merecen su propia banda sonora.`;
-  }else if(third===1){
-    thirdLetter=
-`Me gustan las canciones que consiguen expresar aquello que a veces cuesta decir.
+}else if(third===1){
+thirdLetter=`Me gustan las canciones que consiguen expresar aquello que a veces cuesta decir.
 
 Las que tienen una melodía bonita, una letra que hace pensar y ese pequeño efecto de hacernos sonreír sin darnos cuenta.
 
 Quizá algún día encontremos una que nos recuerde a este momento.`;
-  }else{
-    thirdLetter=
-`Hay canciones que se quedan con nosotros durante mucho tiempo.
+}else{
+thirdLetter=`Hay canciones que se quedan con nosotros durante mucho tiempo.
 
 No necesariamente porque sean perfectas, sino porque están relacionadas con algo que vivimos, alguien que conocimos o un instante que nos hizo sentir algo bonito.
 
 Espero que esta pequeña experiencia también se convierta en uno de esos recuerdos.`;
-  }
+}
 
-  cardPages=[
-    {
-      title:"Una tarde imaginada ♡",
-      text:firstLetter
-    },
-    {
-      title:"Los pequeños detalles ♡",
-      text:secondLetter
-    },
-    {
-      title:"Una melodía para recordar ♡",
-      text:thirdLetter
-    },
-    {
-      title:"Y algo que quería decirte...",
-      text:
-`No sé qué nos espera más adelante, y tampoco quiero apresurar nada.
+cardPages=[
+{title:"Una tarde imaginada ♡",text:firstLetter},
+{title:"Los pequeños detalles ♡",text:secondLetter},
+{title:"Una melodía para recordar ♡",text:thirdLetter},
+{title:"Y algo que quería decirte...",text:`No sé qué nos espera más adelante, y tampoco quiero apresurar nada.
 
 Pero sí sé que me gustaría seguir conociéndote, compartir más momentos, escuchar tus historias y descubrir poco a poco todas esas pequeñas cosas que te hacen ser tú.
 
@@ -941,65 +407,50 @@ Gracias por dedicar un ratito a recorrer todo esto.
 Ojalá haya conseguido regalarte una sonrisa.
 
 Con mucho cariño,
-Alguien que tiene ganas de seguir creando recuerdos contigo. ♡`
-    }
-  ];
-
-  currentCard=0;
-  renderCard();
-  goToSection(5);
+Alguien que tiene ganas de seguir creando recuerdos contigo. ♡`}
+];
+currentCard=0;
+renderCard();
+goToSection(5);
 }
 
 function renderCard(){
-  const card=cardPages[currentCard];
-
-  document.getElementById("letterContainer").innerHTML=`
-    <div class="final-paper card-page">
-      <h2 style="text-align:center;margin-bottom:15px">
-        ${card.title}
-      </h2>
-      ${card.text}
-    </div>
-  `;
-
-  document.getElementById("nextCard").textContent=
-    currentCard===cardPages.length-1
-    ?"Volver a leer ♡"
-    :"Siguiente cartita ♡";
+const card=cardPages[currentCard];
+const paper=document.createElement("div");
+paper.className="final-paper card-page";
+const heading=document.createElement("h2");
+heading.style.textAlign="center";
+heading.style.marginBottom="15px";
+heading.textContent=card.title;
+const paragraph=document.createElement("p");
+paragraph.textContent=card.text;
+paper.append(heading,paragraph);
+const container=document.getElementById("letterContainer");
+container.replaceChildren(paper);
+document.getElementById("nextCard").textContent=currentCard===cardPages.length-1?"Volver a leer ♡":"Siguiente cartita ♡";
 }
 
 document.getElementById("nextCard").addEventListener("click",()=>{
-  currentCard++;
-
-  if(currentCard>=cardPages.length){
-    currentCard=0;
-  }
-
-  renderCard();
+currentCard++;
+if(currentCard>=cardPages.length)currentCard=0;
+renderCard();
 });
 
 /* REINICIAR */
-
 function restartExperience(){
-  currentQuestion=0;
-  answers=[];
-  currentCard=0;
-
-  envelope.classList.remove("open");
-  openEnvelope.style.display="inline-block";
-  welcomeMessage.style.display="none";
-
-  shufflePuzzle();
-
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.globalCompositeOperation="source-over";
-  ctx.strokeStyle=currentColor;
-
-  renderQuestion();
-  goToSection(1);
+currentQuestion=0;
+answers=[];
+currentCard=0;
+envelope.classList.remove("open");
+openEnvelope.style.display="inline-block";
+welcomeMessage.style.display="none";
+shufflePuzzle();
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.globalCompositeOperation="source-over";
+ctx.strokeStyle=currentColor;
+renderQuestion();
+goToSection(1);
 }
-
 </script>
-
 </body>
 </html>
